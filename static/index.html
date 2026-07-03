@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexusAI Fake News Analyzer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="logo">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 12h4l3-9 5 18 3-9h5"/>
+                </svg>
+            </div>
+            <div class="header-content">
+                <h1>NexusAI <span class="highlight">Analyzer</span></h1>
+                <p>Detect misinformation with machine learning</p>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="input-section">
+                <h2>Analyze News Article</h2>
+                <form id="analyze-form">
+                    <textarea id="article-input" placeholder="Paste the news article text here to check its authenticity..." required></textarea>
+                    <button type="submit" id="analyze-btn" class="btn-primary">
+                        <span class="btn-text">Run Analysis</span>
+                        <div class="spinner hidden"></div>
+                    </button>
+                </form>
+            </div>
+
+            <div class="results-section hidden" id="results-container">
+                <h2>Analysis Results</h2>
+                
+                <div class="status-cards">
+                    <div class="card prediction-card" id="prediction-card">
+                        <h3 class="card-title">Prediction</h3>
+                        <div class="card-value" id="prediction-value">--</div>
+                    </div>
+                    
+                    <div class="card confidence-card">
+                        <h3 class="card-title">Confidence</h3>
+                        <div class="card-value">
+                            <span id="confidence-value">--</span><span class="percent">%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="explanation-card">
+                    <h3 class="card-title">AI Explanation</h3>
+                    <div class="explanation-content" id="explanation-content">
+                        <!-- Markdown explanation goes here -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="/static/script.js"></script>
+</body>
+</html>
